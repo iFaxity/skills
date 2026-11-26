@@ -67,6 +67,7 @@ EOF
 
 - Format: `Assisted-by: <agent-name>:<model-version>` (Linux kernel convention).
 - `<agent-name>` = the agent/harness making the commit. Read the `ROLE` section of the system preamble — it names the harness (e.g. "Oh My Pi coding harness" → `oh-my-pi`). If there is no `ROLE` section, use the harness's own product/CLI name (e.g. "claude-code"). Format as lower-kebab-case.
+- SDK/ACP wrappers aren't harnesses: if the preamble says you're built on the Claude Agent SDK, or you're driven over ACP (Agent Client Protocol), use `claude-code`. These layers run the Claude Code CLI.
 - `<model-version>` = last `/`-segment of the system context `Model` field (e.g., `ollama-cloud/glm-5.2` => `glm-5.2`).
 - If `Model` is missing/empty, omit the suffix: `Assisted-by: <agent-name>`.
 - AI agents MUST NOT add `Signed-off-by` — only humans certify DCO.
